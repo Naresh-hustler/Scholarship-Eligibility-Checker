@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Eligibility — Scholarship &amp; Government Scheme Eligibility Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <p class="brand-eyebrow">VTU Community Project · UN SDG 4.3</p>
+        <a class="brand-title" href="/">Scholarship &amp; Government Scheme Eligibility Checker</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/check" aria-current="page">Check Eligibility</a>
+        <a class="nav-link" href="/schemes">Browse Schemes</a>
+        <a class="nav-link" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-main">
+    <section class="panel" aria-labelledby="form-heading">
+      <h1 id="form-heading">Check your eligibility</h1>
+      <p class="form-intro">
+        Fill in your study details to match across <strong>34 government scholarships, welfare schemes, and private/CSR foundations</strong>. Tick any optional criteria below to unlock more matches.
+      </p>
+
+      <div id="form-error" class="alert alert-error hidden" role="alert" aria-live="assertive"></div>
+
+      <form id="eligibility-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="course">Current course</label>
+            <select id="course" name="course" required>
+              <option value="">Select your course</option>
+              <option value="PUC">PUC (Class 11–12)</option>
+              <option value="technical diploma">Technical diploma</option>
+              <option value="BE/BTech">BE / BTech</option>
+              <option value="other degree">Other degree (BA, BSc, BCom, etc.)</option>
+              <option value="postgraduate">Postgraduate (MTech, MSc, MBA, etc.)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">Select category</option>
+              <option value="General">General</option>
+              <option value="SC">SC (Scheduled Caste)</option>
+              <option value="ST">ST (Scheduled Tribe)</option>
+              <option value="OBC">OBC (Other Backward Classes)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="state">Home state</label>
+            <select id="state" name="state" required>
+              <option value="">Select home state</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="other">Other state / UT</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="income">Annual family income (in rupees ₹)</label>
+            <input
+              id="income"
+              name="income"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              step="1000"
+              placeholder="For example: 250000"
+              aria-describedby="income-hint"
+              required
+            >
+            <p id="income-hint" class="field-hint">
+              Digits only (e.g., 400000 for ₹4 lakh), matching your income certificate.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="schemeType">Show scheme types</label>
+            <select id="schemeType" name="schemeType">
+              <option value="all">All types (Government, Welfare &amp; Private)</option>
+              <option value="government">Government scholarships only</option>
+              <option value="welfare">Welfare &amp; hostel schemes only</option>
+              <option value="private">Private &amp; CSR scholarships only</option>
+            </select>
+            <p class="field-hint">Filter results or leave as "All types" for complete matches.</p>
+          </div>
+
+          <fieldset class="field-full">
+            <legend>Key eligibility criteria (tick any that apply)</legend>
+            <div class="checkbox-list">
+              <label class="checkbox-row" for="disability">
+                <input id="disability" name="disability" type="checkbox">
+                <span>Disability of 40% or more (certified by a government medical board)</span>
+              </label>
+              <label class="checkbox-row" for="top20">
+                <input id="top20" name="top20" type="checkbox">
+                <span>Above 80th percentile in Class 12 board exam</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-full">
+            <legend>More optional criteria (for additional govt. &amp; private scholarships)</legend>
+            <div class="checkbox-grid">
+              <label class="checkbox-row" for="merit85">
+                <input id="merit85" name="merit85" type="checkbox">
+                <span>85%+ marks / strong merit record (unlocks Reliance, Kotak, L'Oréal, Sitaram Jindal, PG grants)</span>
+              </label>
+              <label class="checkbox-row" for="firstGen">
+                <input id="firstGen" name="firstGen" type="checkbox">
+                <span>First-generation learner / strong entrance rank (FFE, Amazon, UGC PG)</span>
+              </label>
+              <label class="checkbox-row" for="govtSchool">
+                <input id="govtSchool" name="govtSchool" type="checkbox">
+                <span>Studied in government school (Siemens, Santoor, Azim Premji)</span>
+              </label>
+              <label class="checkbox-row" for="minority">
+                <input id="minority" name="minority" type="checkbox">
+                <span>Notified minority community (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)</span>
+              </label>
+              <label class="checkbox-row" for="farmerChild">
+                <input id="farmerChild" name="farmerChild" type="checkbox">
+                <span>Child of a registered farmer (Raitha Vidya Nidhi)</span>
+              </label>
+              <label class="checkbox-row" for="hosteller">
+                <input id="hosteller" name="hosteller" type="checkbox">
+                <span>Staying in hostel / studying away from home (BCWD hostel)</span>
+              </label>
+              <label class="checkbox-row" for="orphan">
+                <input id="orphan" name="orphan" type="checkbox">
+                <span>Orphan or ward of martyred armed forces personnel (AICTE Swanath)</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-actions">
+          <button id="submit-btn" class="btn btn-primary" type="submit">Show matching schemes</button>
+          <button id="clear-btn" class="btn btn-secondary" type="button">Clear form &amp; results</button>
+          <a class="btn btn-secondary" href="/schemes">Browse all 34 schemes</a>
+        </div>
+
+        <p class="privacy-note">
+          Privacy promise: your answers are never stored in a database, file, cookie, or browser history. They are used only to match schemes right now.
+        </p>
+      </form>
+    </section>
+
+    <section id="results-section" class="results-section hidden" aria-live="polite" aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading">Matching schemes</h2>
+        <p id="results-count" class="results-count"></p>
+      </div>
+      <div id="results-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer:</strong> Eligibility rules change, amounts are revised, and application deadlines may have passed. Always confirm the latest details directly on the official government or foundation portal before applying.
+      </p>
+      <p class="footer-meta">
+        <span>Politically neutral · No ads · No student data stored</span>
+        <span>
+          <a href="/">Home</a> ·
+          <a href="/schemes">Browse Schemes</a> ·
+          <a href="/about">About SDG 4</a> ·
+          <a href="/admin">Admin</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/check.js" defer></script>
+</body>
+</html>

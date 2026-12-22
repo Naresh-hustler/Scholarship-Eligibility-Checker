@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse All Schemes — Scholarship &amp; Government Scheme Eligibility Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <p class="brand-eyebrow">VTU Community Project · UN SDG 4.3</p>
+        <a class="brand-title" href="/">Scholarship &amp; Government Scheme Eligibility Checker</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/check">Check Eligibility</a>
+        <a class="nav-link" href="/schemes" aria-current="page">Browse Schemes</a>
+        <a class="nav-link" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-main">
+    <section class="panel" aria-labelledby="directory-heading">
+      <h1 id="directory-heading">Browse all scholarships &amp; welfare schemes</h1>
+      <p class="form-intro">
+        Search and filter our full directory of central government schemes, Karnataka state welfare programmes, and private/CSR foundation scholarships.
+      </p>
+
+      <div class="filter-tabs" role="group" aria-label="Filter by scheme type">
+        <button class="tab-btn" type="button" data-type="all" aria-pressed="true">All schemes</button>
+        <button class="tab-btn" type="button" data-type="government" aria-pressed="false">Government</button>
+        <button class="tab-btn" type="button" data-type="welfare" aria-pressed="false">Welfare &amp; Hostel</button>
+        <button class="tab-btn" type="button" data-type="private" aria-pressed="false">Private &amp; CSR</button>
+      </div>
+
+      <form id="directory-filters" class="filter-bar" novalidate>
+        <div class="field">
+          <label for="filter-q">Search keyword</label>
+          <input id="filter-q" type="search" placeholder="Search name, foundation, or benefit…">
+        </div>
+
+        <div class="field">
+          <label for="filter-course">Course</label>
+          <select id="filter-course">
+            <option value="">All courses</option>
+            <option value="PUC">PUC</option>
+            <option value="technical diploma">Technical diploma</option>
+            <option value="BE/BTech">BE / BTech</option>
+            <option value="other degree">Other degree</option>
+            <option value="postgraduate">Postgraduate</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="">All categories</option>
+            <option value="General">General</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+            <option value="OBC">OBC</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-state">Scope / State</label>
+          <select id="filter-state">
+            <option value="">All states</option>
+            <option value="Karnataka">Karnataka state</option>
+            <option value="all-india">All-India schemes</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="form-actions">
+        <button id="filter-reset" class="btn btn-secondary btn-small" type="button">Reset filters</button>
+        <a class="btn btn-primary btn-small" href="/check">Run guided eligibility check</a>
+      </div>
+    </section>
+
+    <section aria-live="polite" aria-labelledby="directory-results-heading">
+      <div class="results-header">
+        <h2 id="directory-results-heading">Scheme directory</h2>
+        <p id="directory-count" class="results-count">Loading…</p>
+      </div>
+      <div id="directory-list" class="scheme-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer:</strong> Eligibility rules change, amounts are revised, and application deadlines may have passed. Always confirm the latest details directly on the official government or foundation portal before applying.
+      </p>
+      <p class="footer-meta">
+        <span>Politically neutral · No ads · No student data stored</span>
+        <span>
+          <a href="/">Home</a> ·
+          <a href="/check">Check Eligibility</a> ·
+          <a href="/about">About SDG 4</a> ·
+          <a href="/admin">Admin</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/schemes.js" defer></script>
+</body>
+</html>

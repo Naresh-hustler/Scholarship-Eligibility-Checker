@@ -1,0 +1,14 @@
+{
+  "name": "scholarship-eligibility-checker",
+  "version": "1.0.0",
+  "description": "Scholarship & Government Scheme Eligibility Checker — VTU Community/Societal Project (Problem Statement 46, UN SDG 4.3). Zero external dependencies; uses Node.js built-in http and node:sqlite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/check-cases.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scholarship &amp; Government Scheme Eligibility Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <p class="brand-eyebrow">VTU Community Project · UN SDG 4.3</p>
+        <a class="brand-title" href="/">Scholarship &amp; Government Scheme Eligibility Checker</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/" aria-current="page">Home</a>
+        <a class="nav-link" href="/check">Check Eligibility</a>
+        <a class="nav-link" href="/schemes">Browse Schemes</a>
+        <a class="nav-link" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="home-main">
+    <section class="hero-band" aria-labelledby="home-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="hero-kicker">Public Student Guidance Portal · Government &amp; Private Scholarships</p>
+          <h1 id="home-title">Find scholarships, welfare support, and private grants you may qualify for.</h1>
+          <p class="hero-lead">
+            Match your study details with Indian central schemes, Karnataka state welfare programmes, and trusted corporate/foundation scholarships—complete with document checklists and official portal links.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/check">Check eligibility</a>
+            <a class="btn btn-outline-light" href="/schemes">Browse all schemes</a>
+          </div>
+        </div>
+
+        <aside class="hero-summary-card" aria-label="What this portal offers">
+          <h2>Built for students &amp; families</h2>
+          <ul class="hero-highlights">
+            <li>Covers PUC, diploma, BE/BTech, degree, and postgraduate courses</li>
+            <li>Combines government, hostel welfare, and private CSR scholarships</li>
+            <li>Shows exact documents needed before you apply</li>
+            <li>Private by design—zero sign-up and no saved answers</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container stats-strip" aria-label="Database summary">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">34</span>
+          <span class="stat-label">Total schemes listed</span>
+        </div>
+        <div class="stat-card stat-card--green">
+          <span class="stat-value" id="stat-govt">18</span>
+          <span class="stat-label">Government &amp; welfare</span>
+        </div>
+        <div class="stat-card stat-card--indigo">
+          <span class="stat-value" id="stat-private">16</span>
+          <span class="stat-label">Private &amp; CSR foundations</span>
+        </div>
+        <div class="stat-card stat-card--marigold">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Student answers stored</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section-block" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="categories-heading">Explore schemes by category</h2>
+            <p class="section-subtitle">Jump straight into filtered listings or run the guided eligibility checker for tailored matches.</p>
+          </div>
+          <a class="btn btn-secondary btn-small" href="/schemes">View full directory</a>
+        </div>
+
+        <div class="category-grid">
+          <a class="cat-card" href="/schemes?type=government">
+            <h3>Government Scholarships</h3>
+            <p>AICTE Pragati, Saksham, Swanath, PM-USP, INSPIRE, UGC PG, and post-matric schemes.</p>
+            <span class="cat-card-cta">Browse government schemes →</span>
+          </a>
+          <a class="cat-card cat-card--welfare" href="/schemes?type=welfare">
+            <h3>Welfare &amp; Hostel Support</h3>
+            <p>Vidyasiri food &amp; room aid, free SC/ST/OBC hostels, Raitha Vidya Nidhi, and minority support.</p>
+            <span class="cat-card-cta">Browse welfare schemes →</span>
+          </a>
+          <a class="cat-card cat-card--private" href="/schemes?type=private">
+            <h3>Private &amp; CSR Foundations</h3>
+            <p>Reliance, HDFC Parivartan, FFE, Kotak Kanya, Siemens, Tata, LIC, Amazon, ONGC, and Azim Premji.</p>
+            <span class="cat-card-cta">Browse private scholarships →</span>
+          </a>
+          <a class="cat-card cat-card--green" href="/schemes?state=Karnataka">
+            <h3>Karnataka State Schemes</h3>
+            <p>State-focused scholarships and welfare programmes routed via SSP, SWDHMIS, and BCWD.</p>
+            <span class="cat-card-cta">Explore Karnataka schemes →</span>
+          </a>
+          <a class="cat-card" href="/schemes?gender=Female">
+            <h3>Women in Education</h3>
+            <p>Dedicated grants for girl students including Pragati, Kotak Kanya, Santoor, L'Oréal, and Azim Premji.</p>
+            <span class="cat-card-cta">Explore scholarships for women →</span>
+          </a>
+          <a class="cat-card cat-card--welfare" href="/schemes?need=disability">
+            <h3>Specially-Abled Students</h3>
+            <p>AICTE Saksham and DEPwD post-matric assistance for students with 40% or more disability.</p>
+            <span class="cat-card-cta">Explore disability support →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block section-alt" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="how-heading">How it works</h2>
+            <p class="section-subtitle">Three simple steps—no login, no personal contact details required.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Enter basic criteria</h3>
+            <p>Choose your course, category, state, family income, and optional academic or background flags.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Compare matching schemes</h3>
+            <p>See government, welfare, and private scholarships that fit your profile with clear notes and documents.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Apply on the official portal</h3>
+            <p>Confirm the latest income slabs and deadlines directly on the official government or foundation website.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="featured-heading">Featured schemes</h2>
+            <p class="section-subtitle">One highlight from each track: government, welfare, and private foundation support.</p>
+          </div>
+          <a class="btn btn-primary btn-small" href="/check">Find my matches</a>
+        </div>
+
+        <div id="featured-grid" class="featured-grid" aria-live="polite">
+          <p class="field-hint">Loading featured schemes…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block section-alt" aria-labelledby="portals-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="portals-heading">Direct official portals</h2>
+            <p class="section-subtitle">Verify current deadlines and submit applications directly through trusted official websites.</p>
+          </div>
+        </div>
+
+        <div class="portal-links">
+          <a class="portal-tile" href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">
+            <strong>National Scholarship Portal (NSP) ↗</strong>
+            <span>Central govt., AICTE, UGC &amp; minority schemes</span>
+          </a>
+          <a class="portal-tile" href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">
+            <strong>Karnataka SSP Post-Matric Portal ↗</strong>
+            <span>SC/ST/OBC scholarships, Vidyasiri &amp; Raitha Vidya Nidhi</span>
+          </a>
+          <a class="portal-tile" href="https://swdhmis.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">
+            <strong>Karnataka SWD Hostel Portal ↗</strong>
+            <span>Free student hostel admissions (SC/ST)</span>
+          </a>
+          <a class="portal-tile" href="https://www.online-inspire.gov.in/" target="_blank" rel="noopener noreferrer">
+            <strong>DST INSPIRE Portal ↗</strong>
+            <span>Science higher education scholarships (SHE)</span>
+          </a>
+          <a class="portal-tile" href="https://www.vidyasaarathi.co.in/" target="_blank" rel="noopener noreferrer">
+            <strong>Vidyasaarathi CSR Platform ↗</strong>
+            <span>Corporate &amp; private scholarships aggregator</span>
+          </a>
+          <a class="portal-tile" href="https://www.aicte-india.org/" target="_blank" rel="noopener noreferrer">
+            <strong>AICTE Official Portal ↗</strong>
+            <span>Guidelines for Pragati, Saksham &amp; Swanath</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="principles-heading">Our public-service principles</h2>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Private by design</h3>
+            <p>Your answers are matched in memory only and never written to a database, file, cookie, or browser history.</p>
+          </article>
+          <article class="info-card">
+            <h3>Neutral &amp; ad-free</h3>
+            <p>No advertisements, no paid placements, and no commercial branding—just clear facts and official links.</p>
+          </article>
+          <article class="info-card">
+            <h3>Aligned with UN SDG 4.3</h3>
+            <p>Built as a VTU Community Project (Problem Statement 46) to widen affordable access to higher education.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer:</strong> Eligibility rules change, amounts are revised, and application deadlines may have passed. Always confirm the latest details directly on the official government or foundation portal before applying.
+      </p>
+      <p class="footer-meta">
+        <span>Politically neutral · No ads · No student data stored</span>
+        <span>
+          <a href="/check">Check Eligibility</a> ·
+          <a href="/schemes">Browse Schemes</a> ·
+          <a href="/about">About SDG 4</a> ·
+          <a href="/admin">Admin</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/home.js" defer></script>
+</body>
+</html>

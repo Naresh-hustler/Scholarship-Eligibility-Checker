@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Scholarship &amp; Government Scheme Eligibility Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <p class="brand-eyebrow">VTU Community Project · Scheme Maintenance</p>
+        <a class="brand-title" href="/">Scholarship &amp; Government Scheme Eligibility Checker</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/check">Check Eligibility</a>
+        <a class="nav-link" href="/schemes">Browse Schemes</a>
+        <a class="nav-link" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-main">
+    <section id="login-panel" class="panel" aria-labelledby="login-heading">
+      <h1 id="login-heading">Admin sign in</h1>
+      <p class="form-intro">
+        Project maintainers can sign in here to add, edit, or delete government, welfare, and private schemes. No student answers are ever stored or visible here.
+      </p>
+
+      <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="login-btn" class="btn btn-primary" type="submit">Sign in</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="admin-panel" class="hidden" aria-labelledby="admin-heading">
+      <div class="panel">
+        <div class="admin-bar">
+          <div>
+            <h1 id="admin-heading">Manage schemes</h1>
+            <p class="field-hint">Signed in as <strong id="admin-user-label">admin</strong>. Changes update SQLite and <code>schemes.json</code>.</p>
+          </div>
+          <button id="logout-btn" class="btn btn-secondary btn-small" type="button">Sign out</button>
+        </div>
+
+        <div class="alert alert-info">
+          <strong>Hosting note:</strong> On free Render plans, the filesystem resets on redeploy. Commit updated <code>schemes.json</code> to GitHub to keep edits permanently.
+        </div>
+
+        <div id="admin-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Scheme &amp; Provider</th>
+                <th scope="col">Type</th>
+                <th scope="col">Courses</th>
+                <th scope="col">Max income</th>
+                <th scope="col">State / Needs</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="schemes-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 id="editor-heading">Add a new scheme</h2>
+        <div id="editor-error" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="scheme-form" novalidate>
+          <input id="scheme-id" type="hidden">
+
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="scheme-name">Scheme name</label>
+              <input id="scheme-name" type="text" required>
+            </div>
+
+            <div class="field">
+              <label for="scheme-type">Scheme type</label>
+              <select id="scheme-type">
+                <option value="government">Government scholarship</option>
+                <option value="welfare">Welfare / hostel scheme</option>
+                <option value="private">Private / CSR foundation</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="scheme-provider">Provider / department / foundation</label>
+              <input id="scheme-provider" type="text" placeholder="e.g., Reliance Foundation or AICTE">
+            </div>
+
+            <div class="field field-full">
+              <label for="scheme-benefit">Benefit</label>
+              <textarea id="scheme-benefit" required></textarea>
+            </div>
+
+            <fieldset class="field-full">
+              <legend>Eligible courses</legend>
+              <div class="checkbox-grid" id="scheme-courses">
+                <label class="checkbox-row"><input type="checkbox" value="PUC"><span>PUC</span></label>
+                <label class="checkbox-row"><input type="checkbox" value="technical diploma"><span>Technical diploma</span></label>
+                <label class="checkbox-row"><input type="checkbox" value="BE/BTech"><span>BE/BTech</span></label>
+                <label class="checkbox-row"><input type="checkbox" value="other degree"><span>Other degree</span></label>
+                <label class="checkbox-row"><input type="checkbox" value="postgraduate"><span>Postgraduate</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-full">
+              <legend>Eligible categories</legend>
+              <div class="checkbox-grid" id="scheme-categories">
+                <label class="checkbox-row"><input type="checkbox" value="General"><span>General</span></label>
+                <label class="checkbox-row"><input type="checkbox" value="SC"><span>SC</span></label>
+                <label class="checkbox-row"><input type="checkbox" value="ST"><span>ST</span></label>
+                <label class="checkbox-row"><input type="checkbox" value="OBC"><span>OBC</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="scheme-gender">Gender eligibility</label>
+              <select id="scheme-gender">
+                <option value="All">All genders</option>
+                <option value="Female">Female only</option>
+                <option value="Male">Male only</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="scheme-state">Home state</label>
+              <select id="scheme-state">
+                <option value="All">All states</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="other">Other states only</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="scheme-max-income">Max annual family income (₹)</label>
+              <input id="scheme-max-income" type="number" min="0" step="1000" placeholder="Leave blank for no filter">
+              <p class="field-hint">Leave blank when income limits vary by category.</p>
+            </div>
+
+            <div class="field">
+              <label for="scheme-needs">Special requirement</label>
+              <select id="scheme-needs">
+                <option value="">None</option>
+                <option value="disability">Disability of 40% or more</option>
+                <option value="top20">Above 80th percentile in Class 12</option>
+                <option value="merit85">85%+ marks / strong merit record</option>
+                <option value="firstGen">First-generation / entrance merit</option>
+                <option value="govtSchool">Government school background</option>
+                <option value="minority">Notified minority community</option>
+                <option value="farmerChild">Child of registered farmer</option>
+                <option value="hosteller">Hosteller / away from home</option>
+                <option value="orphan">Orphan / martyred ward</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="scheme-note">Note for students</label>
+              <textarea id="scheme-note" required></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label for="scheme-docs">Documents needed (separate items with semicolons <code>;</code>)</label>
+              <textarea id="scheme-docs" required></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label for="scheme-link">Official portal link (https://...)</label>
+              <input id="scheme-link" type="url" placeholder="https://scholarships.gov.in/" required>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="save-scheme-btn" class="btn btn-primary" type="submit">Save scheme</button>
+            <button id="reset-scheme-btn" class="btn btn-secondary" type="button">Cancel edit / clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer:</strong> Eligibility rules change, amounts are revised, and application deadlines may have passed. Always confirm the latest details directly on the official government or foundation portal before applying.
+      </p>
+      <p class="footer-meta">
+        <span>Politically neutral · No ads · No student data stored</span>
+        <span>
+          <a href="/">Home</a> ·
+          <a href="/check">Check Eligibility</a> ·
+          <a href="/schemes">Browse Schemes</a> ·
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">National Scholarship Portal</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>
